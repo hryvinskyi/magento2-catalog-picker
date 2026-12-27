@@ -1,0 +1,391 @@
+/**
+ * Copyright (c) 2026. Volodymyr Hryvinskyi. All rights reserved.
+ * Author: Volodymyr Hryvinskyi <volodymyr@hryvinskyi.com>
+ * GitHub: https://github.com/hryvinskyi
+ */
+
+/*
+ * The layout of the windows that choose products and categories, drawn in the custom properties of the admin UI kit
+ * and linked after its stylesheet. Every rule sits under a class of the windows (`hcp-*`), so nothing here reaches the
+ * page around them.
+ */
+
+.hcp {
+    --hui-dialog-width: 1000px;
+}
+
+.hcp .hui-dialog {
+    padding-top: 44px;
+}
+
+.hcp .hui-dialog__bar .hui-strip {
+    flex: 1;
+}
+
+/* The list and the picks scroll apart, so the search, the pager and the foot stay in sight on a page of any height. */
+.hcp .hui-dialog__body {
+    flex: 0 1 720px;
+    display: flex;
+    overflow: hidden;
+}
+
+.hcp-body {
+    flex: 1;
+    display: grid;
+    grid-template: minmax(0, 1fr) / minmax(0, 1fr);
+    min-width: 0;
+}
+
+.hcp-body[data-side="true"] {
+    grid-template-columns: minmax(0, 1fr) 280px;
+}
+
+.hcp-results {
+    display: flex;
+    flex-direction: column;
+    min-height: 0;
+}
+
+.hcp-toolbar {
+    padding: 16px 20px 8px;
+}
+
+.hcp-scroll {
+    flex: 1;
+    min-height: 0;
+    overflow: auto;
+}
+
+.hcp-scroll .hui-skeleton {
+    border: 0;
+    box-shadow: none;
+}
+
+.hcp-results .hui-pager {
+    padding: 8px 24px;
+    border-top: 1px solid var(--hui-line-faint);
+}
+
+/* ------------------------------------------------------------------------------------------------------------
+ * The rows
+ * ------------------------------------------------------------------------------------------------------------ */
+
+.hcp .hcp-list {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    margin: 0;
+    padding: 6px 12px 12px;
+    list-style: none;
+}
+
+.hcp-list[aria-busy="true"] {
+    opacity: .55;
+}
+
+.hcp-list > li {
+    margin: 0;
+}
+
+.hcp .hcp-row {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    box-sizing: border-box;
+    width: 100%;
+    margin: 0;
+    padding: 7px 10px;
+    padding-left: calc(10px + var(--hcp-level, 0) * 22px);
+    font: inherit;
+    text-align: left;
+    background: none;
+    border: 0;
+    border-radius: var(--hui-radius-box);
+    box-shadow: none;
+    color: var(--hui-ink);
+    cursor: pointer;
+}
+
+.hcp .hcp-row:hover {
+    background: var(--hui-subtle);
+}
+
+.hcp .hcp-row:is([aria-pressed="true"], [aria-selected="true"]) {
+    background: none;
+    box-shadow: inset 0 0 0 2px var(--hui-accent);
+}
+
+.hcp .hcp-row:focus-visible {
+    outline: 2px solid var(--hui-focus);
+    outline-offset: -2px;
+}
+
+.hcp-mark {
+    flex: none;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    box-sizing: border-box;
+    min-width: 24px;
+    height: 24px;
+    padding: 0 6px;
+    border: 1.5px solid var(--hui-line-strong);
+    border-radius: 12px;
+    background: var(--hui-surface);
+    font-size: 13px;
+    font-weight: 700;
+    line-height: 1;
+}
+
+.hcp-mark[data-picked="true"] {
+    padding: 0 2px;
+    background: var(--hui-accent);
+    border-color: var(--hui-accent);
+    color: var(--hui-on-accent);
+}
+
+.hcp-thumb {
+    flex: none;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 40px;
+    height: 40px;
+    overflow: hidden;
+    background: var(--hui-canvas);
+    border-radius: 6px;
+    color: var(--hui-faint);
+}
+
+.hcp-thumb img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+}
+
+.hcp-row__name {
+    flex: 1;
+    min-width: 0;
+    font-size: 14px;
+    font-weight: 600;
+    line-height: 1.35;
+    overflow-wrap: anywhere;
+}
+
+.hcp-row__note {
+    flex: none;
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    gap: 8px;
+    max-width: 58%;
+    font-size: 12.5px;
+    color: var(--hui-muted);
+}
+
+.hcp-row__sku {
+    min-width: 0;
+    font-family: var(--hui-mono);
+    font-size: 12px;
+    overflow-wrap: anywhere;
+}
+
+.hcp-row__price {
+    min-width: 72px;
+    font-size: 13.5px;
+    font-variant-numeric: tabular-nums;
+    text-align: right;
+    color: var(--hui-ink-soft);
+}
+
+.hcp .hcp-row__branch {
+    flex: none;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 26px;
+    height: 26px;
+    margin: 0 -8px 0 -6px;
+    padding: 0;
+    background: none;
+    border: 0;
+    border-radius: 6px;
+    box-shadow: none;
+    color: var(--hui-ink-soft);
+}
+
+.hcp button.hcp-row__branch {
+    cursor: pointer;
+}
+
+.hcp button.hcp-row__branch:hover {
+    background: var(--hui-line-faint);
+}
+
+/* ------------------------------------------------------------------------------------------------------------
+ * The picks beside the list
+ * ------------------------------------------------------------------------------------------------------------ */
+
+.hcp-side {
+    display: flex;
+    flex-direction: column;
+    min-height: 0;
+    padding: 16px 0 0;
+    border-left: 1px solid var(--hui-line);
+}
+
+.hcp .hcp-side__title {
+    margin: 0;
+    padding: 0 18px 10px;
+    font-size: 13px;
+    font-weight: 700;
+    line-height: 1.4;
+    color: var(--hui-ink);
+}
+
+.hcp .hcp-side__none {
+    margin: 0;
+    padding: 0 18px;
+    font-size: 13px;
+    line-height: 1.45;
+    color: var(--hui-muted);
+}
+
+.hcp .hcp-picks {
+    flex: 1;
+    min-height: 0;
+    margin: 0;
+    padding: 0 10px 12px;
+    overflow: auto;
+    list-style: none;
+}
+
+.hcp .hcp-pick {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin: 0;
+    padding: 6px 0;
+    border-bottom: 1px solid var(--hui-line-faint);
+}
+
+.hcp .hcp-pick:last-child {
+    border-bottom: 0;
+}
+
+.hcp .hcp-pick[data-dragged="true"] {
+    background: var(--hui-accent-bg);
+    border-radius: 6px;
+}
+
+.hcp :is(.hcp-pick__handle, .hcp-pick__remove) {
+    flex: none;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 28px;
+    height: 32px;
+    margin: 0;
+    padding: 0;
+    background: none;
+    border: 0;
+    border-radius: 6px;
+    box-shadow: none;
+    color: var(--hui-muted);
+    cursor: pointer;
+}
+
+.hcp .hcp-pick__handle {
+    width: 22px;
+    cursor: grab;
+    touch-action: none;
+}
+
+.hcp [data-dragged="true"] .hcp-pick__handle {
+    cursor: grabbing;
+}
+
+.hcp :is(.hcp-pick__handle, .hcp-pick__remove):hover {
+    background: var(--hui-canvas);
+    color: var(--hui-ink);
+}
+
+.hcp :is(.hcp-pick__handle, .hcp-pick__remove, .hcp-row__branch):focus-visible {
+    outline: 2px solid var(--hui-focus);
+    outline-offset: 0;
+}
+
+.hcp-pick__text {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    min-width: 0;
+}
+
+.hcp-pick__name {
+    font-size: 13px;
+    font-weight: 600;
+    line-height: 1.35;
+    overflow-wrap: anywhere;
+}
+
+.hcp-note {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 3px 6px;
+    font-size: 12px;
+    color: var(--hui-muted);
+    overflow-wrap: anywhere;
+}
+
+/* ------------------------------------------------------------------------------------------------------------
+ * The foot
+ * ------------------------------------------------------------------------------------------------------------ */
+
+.hcp-foot {
+    flex: 1;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 2px 10px;
+    min-width: 180px;
+    font-size: 13px;
+    color: var(--hui-ink-soft);
+}
+
+.hcp-foot__name {
+    color: var(--hui-ink);
+    overflow-wrap: anywhere;
+}
+
+/* ------------------------------------------------------------------------------------------------------------
+ * A narrow page
+ * ------------------------------------------------------------------------------------------------------------ */
+
+@media (max-width: 760px) {
+    .hcp-body[data-side="true"] {
+        grid-template-columns: minmax(0, 1fr);
+        grid-template-rows: minmax(0, 3fr) minmax(0, 2fr);
+    }
+
+    .hcp-side {
+        border-top: 1px solid var(--hui-line);
+        border-left: 0;
+    }
+
+    .hcp .hcp-row {
+        flex-wrap: wrap;
+    }
+
+    .hcp-row__note {
+        flex: 1 1 100%;
+        justify-content: flex-start;
+        max-width: none;
+        padding-left: 36px;
+    }
+
+    .hcp-row__price {
+        min-width: 0;
+    }
+}

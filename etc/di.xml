@@ -1,0 +1,75 @@
+<?xml version="1.0"?>
+<!--
+/**
+ * Copyright (c) 2026. Volodymyr Hryvinskyi. All rights reserved.
+ * Author: Volodymyr Hryvinskyi <volodymyr@hryvinskyi.com>
+ * GitHub: https://github.com/hryvinskyi
+ */
+-->
+<config xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+        xsi:noNamespaceSchemaLocation="urn:magento:framework:ObjectManager/etc/config.xsd">
+    <preference for="Hryvinskyi\CatalogPicker\Api\CategoriesInterface"
+                type="Hryvinskyi\CatalogPicker\Model\Category\Categories"/>
+    <preference for="Hryvinskyi\CatalogPicker\Api\ProductsInterface"
+                type="Hryvinskyi\CatalogPicker\Model\Product\Products"/>
+    <preference for="Hryvinskyi\CatalogPicker\Api\PickerConfigInterface"
+                type="Hryvinskyi\CatalogPicker\Model\Admin\PickerConfig"/>
+    <preference for="Hryvinskyi\CatalogPicker\Api\Data\ProductInterface"
+                type="Hryvinskyi\CatalogPicker\Model\Data\Product"/>
+    <preference for="Hryvinskyi\CatalogPicker\Api\Data\ProductPageInterface"
+                type="Hryvinskyi\CatalogPicker\Model\Data\ProductPage"/>
+    <preference for="Hryvinskyi\CatalogPicker\Api\Data\CategoryInterface"
+                type="Hryvinskyi\CatalogPicker\Model\Data\Category"/>
+    <preference for="Hryvinskyi\CatalogPicker\Model\Data\ValueFactoryInterface"
+                type="Hryvinskyi\CatalogPicker\Model\Data\ValueFactoryAdapter"/>
+    <preference for="Hryvinskyi\CatalogPicker\Model\StoreViewsInterface"
+                type="Hryvinskyi\CatalogPicker\Model\StoreViews"/>
+    <preference for="Hryvinskyi\CatalogPicker\Model\Category\CategoryRowsInterface"
+                type="Hryvinskyi\CatalogPicker\Model\Category\CategoryRows"/>
+
+    <type name="Hryvinskyi\CatalogPicker\Model\Product\Products">
+        <arguments>
+            <argument name="pageSize" xsi:type="number">40</argument>
+        </arguments>
+    </type>
+    <type name="Hryvinskyi\CatalogPicker\Model\Admin\PickerConfig">
+        <arguments>
+            <argument name="labels" xsi:type="object">Hryvinskyi\CatalogPicker\Model\Admin\PickerLabels</argument>
+        </arguments>
+    </type>
+
+    <virtualType name="Hryvinskyi\CatalogPicker\Model\Admin\UnknownStoreViewRefusal"
+                 type="Hryvinskyi\AdminUi\Model\Endpoint\SentenceRefusal">
+        <arguments>
+            <argument name="status" xsi:type="number">404</argument>
+            <argument name="code" xsi:type="string">unknown_store_view</argument>
+        </arguments>
+    </virtualType>
+    <type name="Hryvinskyi\AdminUi\Model\Endpoint\Endpoint">
+        <arguments>
+            <argument name="refusals" xsi:type="array">
+                <item name="Hryvinskyi\CatalogPicker\Api\Exception\UnknownStoreViewException"
+                      xsi:type="object">Hryvinskyi\CatalogPicker\Model\Admin\UnknownStoreViewRefusal</item>
+            </argument>
+        </arguments>
+    </type>
+
+    <!--
+        The access rules that open a window. A module whose page opens one adds the rule of that page, so that a person
+        who may use the page can choose there without the right to the catalogue itself.
+
+        Whoever holds a rule added to "products" can read the names, SKUs, prices and states of all products, disabled
+        ones included, and with a rule added to "categories" the names and states of all categories. Add a rule only
+        when everyone who holds it may know that.
+    -->
+    <type name="Hryvinskyi\CatalogPicker\Model\Admin\WindowAccess">
+        <arguments>
+            <argument name="products" xsi:type="array">
+                <item name="catalog" xsi:type="string">Magento_Catalog::products</item>
+            </argument>
+            <argument name="categories" xsi:type="array">
+                <item name="catalog" xsi:type="string">Magento_Catalog::categories</item>
+            </argument>
+        </arguments>
+    </type>
+</config>

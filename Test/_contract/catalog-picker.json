@@ -1,0 +1,118 @@
+{
+    "module": "/static/Hryvinskyi_CatalogPicker/js/catalog-picker.js",
+    "urls": {
+        "products": "https://shop.test/admin/catalog_picker/products/find/key/abc/",
+        "chosen": "https://shop.test/admin/catalog_picker/products/chosen/key/abc/",
+        "categories": "https://shop.test/admin/catalog_picker/categories/tree/key/abc/"
+    },
+    "formKey": "form-key",
+    "labels": {
+        "products.search": "Search by name or SKU",
+        "products.list": "Products",
+        "products.loading": "Loading the products",
+        "products.failed": "The products could not be loaded",
+        "products.none": "No product matches “%1”",
+        "products.none-text": "Try a part of the name or of the SKU.",
+        "products.empty": "There are no products here yet",
+        "products.empty-text": "Once the catalogue has products, they are listed here.",
+        "products.use-one": "Use this product",
+        "products.disabled": "Disabled",
+        "products.hidden": "Not visible individually",
+        "categories.search": "Search the categories",
+        "categories.list": "Categories",
+        "categories.loading": "Loading the categories",
+        "categories.failed": "The categories could not be loaded",
+        "categories.none": "No category matches “%1”",
+        "categories.none-text": "Try a part of its name.",
+        "categories.empty": "There are no categories here yet",
+        "categories.empty-text": "Once the catalogue has categories, they are listed here.",
+        "categories.use-one": "Use this category",
+        "categories.disabled": "Disabled",
+        "categories.open": "Open %1",
+        "categories.close": "Close %1",
+        "row.pick": "Pick %1",
+        "picked.title": "Picked",
+        "picked.none": "Nothing picked",
+        "picked.none-text": "What you pick stands here, in the order you pick it.",
+        "picked.with-note": "%1. %2",
+        "picked.move": "Move %1",
+        "picked.remove": "Remove %1",
+        "picked.place": "%1 is now %2 of %3",
+        "action.cancel": "Cancel",
+        "action.clear-search": "Clear the search",
+        "picked.count.one": "%1 picked",
+        "picked.count.other": "%1 picked",
+        "action.use.one": "Use these %1",
+        "action.use.other": "Use these %1",
+        "products.gone.one": "%1 product chosen before is not in the catalogue any more, so it is left out.",
+        "products.gone.other": "%1 products chosen before are not in the catalogue any more, so they are left out.",
+        "categories.gone.one": "%1 category chosen before is not among the categories shown here, so it is left out.",
+        "categories.gone.other": "%1 categories chosen before are not among the categories shown here, so they are left out."
+    },
+    "locale": "en_US",
+    "kitPhrases": {
+        "kit.drawer.close": "Close",
+        "kit.state.retry": "Try again",
+        "kit.pager.range": "%1–%2 of %3",
+        "kit.pager.previous": "Previous page",
+        "kit.pager.next": "Next page",
+        "kit.strip.dismiss": "Dismiss"
+    },
+    "icons": {
+        "material-symbols-outlined": {
+            "viewBox": "0 -960 960 960",
+            "glyphs": {
+                "check": [
+                    "M0 0"
+                ],
+                "chevron_left": [
+                    "M0 0"
+                ],
+                "chevron_right": [
+                    "M0 0"
+                ],
+                "close": [
+                    "M0 0"
+                ],
+                "drag_indicator": [
+                    "M0 0"
+                ],
+                "expand_more": [
+                    "M0 0"
+                ],
+                "folder": [
+                    "M0 0"
+                ],
+                "hourglass_empty": [
+                    "M0 0"
+                ],
+                "image": [
+                    "M0 0"
+                ],
+                "refresh": [
+                    "M0 0"
+                ],
+                "search": [
+                    "M0 0"
+                ],
+                "sell": [
+                    "M0 0"
+                ]
+            }
+        },
+        "material-symbols-filled": {
+            "viewBox": "0 -960 960 960",
+            "glyphs": {
+                "error": [
+                    "M0 0"
+                ],
+                "info": [
+                    "M0 0"
+                ],
+                "warning": [
+                    "M0 0"
+                ]
+            }
+        }
+    }
+}

@@ -1,0 +1,18 @@
+parameters:
+    level: 10
+    phpVersion: 80100
+    paths:
+        - .
+    excludePaths:
+        - vendor (?)
+        - frontend/*/node_modules (?)
+    bootstrapFiles:
+        - ../../../../vendor/autoload.php
+        - ../../../../dev/tests/integration/framework/autoload.php
+    scanFiles:
+        - Test/phpstan/generated/CategoryInterfaceFactory.stub
+        - Test/phpstan/generated/ProductInterfaceFactory.stub
+        - Test/phpstan/generated/ProductPageInterfaceFactory.stub
+    scanDirectories:
+        - ../../../../generated/code
+        - ../../../../dev/tests/integration/framework
